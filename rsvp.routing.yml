@@ -1,0 +1,15 @@
+rsvp.admin_settings:
+  path: "/admin/config/rsvp/settings"
+  defaults:
+    _form: '\Drupal\rsvp\Form\RSVPSettingsForm'
+    _title: "RSVP settings"
+  requirements:
+    _permission: "administer rsvp"
+
+rsvp.report:
+  path: "/admin/reports/rsvp"
+  defaults:
+    _controller: '\Drupal\rsvp\Controller\ControllerReport::report'
+    _title: "RSVP report"
+  requirements:
+    _permission: "access rsvp"

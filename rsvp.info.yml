@@ -1,0 +1,9 @@
+name: RSVP Module
+description: A custom module for handling RSVP functionality.
+type: module
+core_version_requirement: ^10 || ^11
+package: Custom
+dependencies:
+  - drupal:block
+
+configure: rsvp.admin_settings

@@ -1,0 +1,13 @@
+rsvp.admin_settings:
+  title: "RSVP settings"
+  description: "Settings for the RSVP module."
+  parent: system.admin_config_content #admin/config/content
+  route_name: rsvp.admin_settings
+  weight: 10
+
+rsvp.report_link:
+  title: "RSVP report"
+  description: "Report of all RSVPs."
+  parent: system.admin_reports #admin/reports
+  route_name: rsvp.report
+  weight: -1

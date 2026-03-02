@@ -1,0 +1,68 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall file for RSVPmodule.
+ */
+
+function rsvp_schema() {
+    $schema['rsvp'] = [
+        'description' => 'Stores email, timestamp, nid and uid for an RSVP.',
+        'fields' => [
+            'rsvp_id' => [
+                'type' => 'serial',
+                'not null' => TRUE,
+                'description' => 'Primary Key: Unique RSVP ID.',
+            ],
+            'uid' => [
+                'type' => 'int',
+                'unsigned' => TRUE,
+                'not null' => TRUE,
+                'default' => 0,
+                'description' => 'The {users}.uid that created the RSVP.',
+            ],
+            'nid' => [
+                'type' => 'int',
+                'unsigned' => TRUE,
+                'not null' => TRUE,
+                'default' => 0,
+                'description' => 'The {node}.nid for this RSVP.',
+            ],
+            'rsvp_name' => [
+                'type' => 'varchar',
+                'length' => 64,
+                'not null' => TRUE,
+                'default' => '',
+                'description' => "User's name.",
+            ],
+            'rsvp_email' => [
+                'type' => 'varchar',
+                'length' => 128,
+                'not null' => TRUE,
+                'default' => '',
+                'description' => "User's email address.",
+            ],
+        ],
+        'primary key' => ['rsvp_id'],
+        'indexes' => [
+            'node' => ['nid'],
+            'node_user' => ['nid', 'uid'],
+        ]
+    ];
+
+    $schema['rsvp_enabled'] = [
+        'description' => 'Tracks whether RSVP is enabled or not for a node.',
+        'fields' => [
+            'nid' => [
+                'type' => 'int',
+                'unsigned' => TRUE,
+                'not null' => TRUE,
+                'default' => 0,
+                'description' => 'The {node}.nid that has RSVP enabled.',
+            ],
+        ],
+        'primary key' => ['nid'],
+    ]; 
+
+    return $schema; 
+}

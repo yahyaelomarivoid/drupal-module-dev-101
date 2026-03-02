@@ -1,0 +1,10 @@
+view rsvp:
+  title: "View RSVP"
+  description: "View the list of all RSVPs."
+access rsvp:
+  title: "Access RSVP report"
+  description: "Access the RSVP report."
+administer rsvp:
+  title: "Administer RSVP"
+  description: "Administer the RSVP module."
+  restrict access: TRUE
